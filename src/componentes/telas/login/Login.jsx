@@ -4,6 +4,7 @@ import { gravaAutenticacao, getToken } from '../../../seguranca/Autenticacao';
 import Carregando from '../../comuns/Carregando';
 import Alerta from '../../comuns/Alerta';
 import CampoEntrada from '../../comuns/CampoEntrada';
+import { GoogleLogin } from '@react-oauth/google';
 
 function Login() {
 
@@ -40,6 +41,30 @@ function Login() {
         } catch (err) {
             console.error(err.message);
             setAlerta({ status: "error", message: err.message })
+        } finally {
+            setCarregando(false);
+        }
+    };
+
+    // Login com Google: o Google devolve um token (credential),
+    // que é enviado para a nossa API conferir e gerar o nosso JWT
+    const acaoLoginGoogle = async (respostaGoogle) => {
+        try {
+            setCarregando(true);
+            const response = await fetch(`${process.env.REACT_APP_ENDERECO_API}/login/google`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ credential: respostaGoogle.credential }),
+            });
+            const json = await response.json();
+            if (json.auth === true) {
+                gravaAutenticacao(json);
+                setAutenticado(true);
+            } else {
+                setAlerta({ status: "error", message: json.message });
+            }
+        } catch (err) {
+            setAlerta({ status: "error", message: err.message });
         } finally {
             setCarregando(false);
         }
@@ -82,6 +107,16 @@ function Login() {
                                 maxCaracteres={40} />
                             <button className="w-100 btn btn-lg btn-primary" type="submit">Efetuar login</button>
                         </form>
+                        {/* botão do Google só aparece se o Client ID estiver configurado */}
+                        {process.env.REACT_APP_GOOGLE_CLIENT_ID &&
+                            <div className="d-flex flex-column align-items-center mt-3">
+                                <span className="text-muted mb-2">ou</span>
+                                <GoogleLogin
+                                    onSuccess={acaoLoginGoogle}
+                                    onError={() => setAlerta({ status: "error", message: "Erro ao entrar com o Google" })}
+                                    text="signin_with" locale="pt-BR" />
+                            </div>
+                        }
                         <p className="text-center mt-3">
                             Não tem conta? <Link to="/cadastro">Criar conta</Link>
                         </p>

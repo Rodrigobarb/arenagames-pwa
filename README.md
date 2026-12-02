@@ -10,7 +10,7 @@ Trabalho prático da disciplina de Programação para Web - IFSul Passo Fundo.
 - **Sobre**
 
 ## Tecnologias
-React (create-react-app com template PWA), React Router, React Bootstrap, Bootstrap Icons, Context API e jwt-decode.
+React (create-react-app com template PWA), React Router, React Bootstrap, Bootstrap Icons, Context API, jwt-decode e @react-oauth/google (login com Google).
 
 ## Como rodar localmente
 ```bash
@@ -21,7 +21,7 @@ O endereço da API fica no arquivo `.env`:
 ```
 REACT_APP_ENDERECO_API=http://127.0.0.1:3002
 ```
-Na Vercel, configure a variável de ambiente `REACT_APP_ENDERECO_API` com o endereço da API na Render.
+Na Vercel, configure as variáveis de ambiente `REACT_APP_ENDERECO_API` (endereço da API na Render) e `REACT_APP_GOOGLE_CLIENT_ID` (Client ID do Google; sem ela o botão do Google não aparece).
 
 ## Estrutura
 ```
