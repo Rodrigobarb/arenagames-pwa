@@ -5,11 +5,12 @@ Trabalho prático da disciplina de Programação para Web - IFSul Passo Fundo.
 
 ## Telas
 - **Home**: total de jogos, equipes e jogadores
-- **Jogos**, **Equipes** e **Jogadores**: CRUD completo (listar, cadastrar, editar e remover)
+- **Jogos**, **Equipes** e **Jogadores**: CRUD completo, só para usuários logados (remover só para administrador)
+- **Login**, **Criar conta** e **Meus dados** (o usuário vê e altera somente os próprios dados)
 - **Sobre**
 
 ## Tecnologias
-React (create-react-app com template PWA), React Router, React Bootstrap, Bootstrap Icons e Context API.
+React (create-react-app com template PWA), React Router, React Bootstrap, Bootstrap Icons, Context API e jwt-decode.
 
 ## Como rodar localmente
 ```bash
@@ -27,10 +28,12 @@ Na Vercel, configure a variável de ambiente `REACT_APP_ENDERECO_API` com o ende
 src/
   App.jsx                     rotas da aplicação
   componentes/
-    Menu.jsx                  barra de navegação + <Outlet/>
+    MenuPublico.jsx           menu de quem não está logado
+    MenuPrivado.jsx           menu de quem está logado (rotas em /privado)
     comuns/                   componentes reaproveitáveis (Alerta, Carregando, CampoEntrada, CampoSelect, Dialogo)
     telas/
       Home.jsx, Sobre.jsx
       jogo/ equipe/ jogador/   (Componente principal, Context, Tabela e Formulario)
-  servicos/                   funções que chamam a API com fetch
+  seguranca/                  Autenticacao.jsx (token no localStorage) e WithAuth.jsx (protege as telas)
+  servicos/                   funções que chamam a API com fetch (enviando o token)
 ```

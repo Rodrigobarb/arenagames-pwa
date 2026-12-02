@@ -1,9 +1,12 @@
+import { getToken } from '../seguranca/Autenticacao';
+
 export const getJogosAPI = async () => {
     const response = await fetch(`${process.env.REACT_APP_ENDERECO_API}/jogo`,
         {
             method: "GET",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+            "authorization": getToken()
             }
         })
     const data = await response.json()
@@ -15,7 +18,8 @@ export const getJogoPorIdAPI = async id => {
         {
             method: "GET",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+            "authorization": getToken()
             }
         });
     const data = await response.json();
@@ -27,7 +31,8 @@ export const deleteJogoPorIdAPI = async id => {
         {
             method: "DELETE",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+            "authorization": getToken()
             }
         });
     const data = await response.json();
@@ -38,7 +43,8 @@ export const cadastraJogoAPI = async (objeto, metodo) => {
     const response = await fetch(`${process.env.REACT_APP_ENDERECO_API}/jogo`, {
         method: metodo,
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "authorization": getToken()
         },
         body: JSON.stringify(objeto),
     })
